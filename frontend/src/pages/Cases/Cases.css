@@ -1,0 +1,121 @@
+*{
+    box-sizing:border-box;
+}
+
+.cases-page{
+
+    width:100vw;
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:url("../../assets/textures/wood.png");
+
+    background-size:cover;
+}
+
+.spread{
+
+    display:flex;
+
+    width:900px;
+
+    height:680px;
+}
+
+.page{
+
+    width:50%;
+
+    padding:40px;
+
+    background-image:url("../../assets/textures/paper.png");
+
+    background-size:cover;
+}
+
+.left-page{
+
+    border-radius:12px 0 0 12px;
+
+    box-shadow:
+        inset -12px 0 18px rgba(0,0,0,.15);
+}
+
+.right-page{
+
+    border-radius:0 12px 12px 0;
+
+    box-shadow:
+        inset 12px 0 18px rgba(0,0,0,.15);
+}
+
+.search-box{
+
+    width:100%;
+
+    padding:12px;
+
+    margin:25px 0;
+
+    background:transparent;
+
+    border:none;
+
+    border-bottom:2px solid #6d5339;
+
+    outline:none;
+}
+
+.case-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+}
+
+.case{
+
+    padding:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    border-left:5px solid #7b5737;
+
+    background:rgba(0,0,0,.05);
+}
+
+.case:hover{
+
+    transform:translateX(8px);
+}
+
+.active{
+
+    background:#eadab6;
+
+    border-left:8px solid #412414;
+}
+
+button{
+
+    margin-top:40px;
+
+    padding:14px 26px;
+
+    border:none;
+
+    cursor:pointer;
+
+    background:#4a2d19;
+
+    color:white;
+}
