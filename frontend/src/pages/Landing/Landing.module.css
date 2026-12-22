@@ -1,0 +1,544 @@
+.landingPage {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("../../assets/textures/wood.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+/* --------- desk ---------- */
+.desk {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 900px;
+  height: 700px;
+  perspective: 2400px;
+  transform: scale(0.78);
+  transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.desk:has(.journal.open) {
+  transform: scale(0.88);
+}
+
+.desk:not(:has(.journal.open)):hover {
+  transform: scale(0.94);
+}
+
+/* ------- journal ------- */
+.journal {
+  width: 450px;
+  height: 680px;
+  position: relative;
+  transform: rotateZ(-16deg) scale(0.9);
+  transform-style: preserve-3d;
+  z-index: 1;
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.journal:not(.open):hover {
+  transform: rotateZ(-4deg) scale(1.03) translateY(6px);
+}
+
+.journal.open {
+  transform: translateX(225px) rotateZ(0deg) scale(1);
+}
+
+/* ----------- paper stack ----------- */
+.paperStack {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.paper {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: url("../../assets/textures/paper.png");
+  background-size: cover;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.p1 {
+  transform: translate(9px, 6px) rotate(0.5deg);
+  width: 100%;
+}
+
+.p2 {
+  transform: translate(22px, 0px) rotate(-0.8deg);
+  width: 99%;
+}
+
+.p3 {
+  transform: translate(8px, 22px) rotate(0.3deg);
+  width: 98%;
+}
+
+.p4 {
+  transform: translate(15px, 10px) rotate(-1deg);
+  width: 99.5%;
+}
+
+/* ------- right stationary spread page (underneath title leaf) ------- */
+.rightSpreadPage {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 450px;
+  height: 680px;
+  z-index: 2;
+  background: url("../../assets/textures/paper.png");
+  background-size: cover;
+  border-radius: 0 12px 12px 0;
+  box-shadow: inset 18px 0 28px rgba(0, 0, 0, 0.16), 0 18px 38px rgba(0, 0, 0, 0.3);
+  padding: 44px;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-ink);
+  overflow: hidden;
+}
+
+/* ------- two-sided title leaf (Front = Title Page, Back = Left Spread) ------- */
+.titleLeaf {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 450px;
+  height: 680px;
+  z-index: 4;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+}
+
+.leafFace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: url("../../assets/textures/paper.png");
+  background-size: cover;
+  backface-visibility: hidden;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: var(--color-ink);
+}
+
+.leafFront {
+  border-radius: 0 12px 12px 0;
+  box-shadow: inset 16px 0 26px rgba(0, 0, 0, 0.16);
+  padding: 52px 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+.leafBack {
+  transform: rotateY(180deg);
+  border-radius: 12px 0 0 12px;
+  box-shadow: inset -18px 0 28px rgba(0, 0, 0, 0.18), 0 18px 38px rgba(0, 0, 0, 0.32);
+  border-right: 1px solid rgba(58, 35, 20, 0.18);
+  padding: 44px;
+}
+
+/* Dynamic curl lighting & cast shadows driven by Framer Motion */
+.leafCurvatureShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(28, 17, 10, 0.34) 0%,
+    rgba(255, 244, 223, 0.16) 28%,
+    rgba(28, 17, 10, 0.22) 100%
+  );
+  z-index: 5;
+}
+
+.castShadowOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 10, 6, 0.55) 0%,
+    rgba(16, 10, 6, 0.22) 45%,
+    transparent 100%
+  );
+  z-index: 6;
+}
+
+.castShadowLeftOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    270deg,
+    rgba(16, 10, 6, 0.5) 0%,
+    rgba(16, 10, 6, 0.18) 45%,
+    transparent 100%
+  );
+  z-index: 6;
+}
+
+/* ------- leather cover (two-sided) ------- */
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px 8px 10px 14px;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+}
+
+.coverFront,
+.coverBack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px 8px 10px 14px;
+  overflow: hidden;
+}
+
+.coverFront {
+  background-image: url("../../assets/textures/leather.png");
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.52);
+}
+
+.coverFront::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.55), inset 16px 0 24px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.coverFront::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../../assets/textures/scratches.png");
+  background-size: cover;
+  opacity: 0.32;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.coverBack {
+  background-image: url("../../assets/textures/paper.png");
+  background-size: cover;
+  background-position: center;
+  transform: rotateY(180deg);
+  border-radius: 12px 0 0 12px;
+  box-shadow: inset -18px 0 28px rgba(0, 0, 0, 0.22), 0 18px 38px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px;
+}
+
+.coverBackInscription {
+  font-family: var(--font-typewriter);
+  font-size: 0.85rem;
+  color: rgba(65, 36, 20, 0.72);
+  border-top: 1px dashed rgba(65, 36, 20, 0.3);
+  padding-top: 12px;
+}
+
+.journalContent {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 44px;
+  border: 1px solid rgba(201, 169, 110, 0.24);
+  margin: 18px;
+  height: calc(100% - 36px);
+  border-radius: 6px;
+}
+
+.journalEmblem {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(219, 201, 164, 0.75);
+  margin-bottom: 14px;
+}
+
+.journalTitle {
+  font-family: var(--font-heading);
+  color: #f5e6c8;
+  font-size: 2.55rem;
+  line-height: 1.15;
+  letter-spacing: 0.16em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.journalSubtitle {
+  font-family: var(--font-serif);
+  color: #dbc9a4;
+  font-size: 1.15rem;
+  margin-top: 18px;
+  font-style: italic;
+}
+
+.beginBtn {
+  margin-top: 44px;
+  padding: 13px 30px;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(245, 230, 200, 0.92);
+  color: #2c1a0e;
+  border: 1px solid rgba(201, 169, 110, 0.7);
+  border-radius: 3px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.beginBtn:hover {
+  background: #fff4df;
+  transform: translateY(-2px);
+}
+
+/* ------- title page typography ------- */
+.titleContent {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(91, 68, 50, 0.25);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.titleKicker {
+  font-family: var(--font-typewriter);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: 14px;
+}
+
+.titleHeading {
+  font-family: var(--font-heading);
+  font-size: 2.05rem;
+  letter-spacing: 0.12em;
+  color: var(--color-ink);
+  line-height: 1.2;
+}
+
+.titleQuote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  margin-top: 22px;
+  max-width: 280px;
+}
+
+.titleDivider {
+  width: 110px;
+  height: 1px;
+  background: rgba(91, 68, 50, 0.45);
+  margin: 28px 0;
+}
+
+.titleOwner {
+  font-family: var(--font-typewriter);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+.titleActions {
+  margin-top: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.continueBtn {
+  padding: 12px 28px;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: #4a2d19;
+  color: #f5e6c8;
+  border: 1px solid #2e1a0d;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.continueBtn:hover {
+  background: #5e3a21;
+  transform: translateY(-1px);
+}
+
+.textBtn {
+  background: transparent;
+  border: none;
+  font-family: var(--font-typewriter);
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.textBtn:hover {
+  color: var(--color-ink);
+}
+
+/* ------- spread content typography ------- */
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.pageHeading {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+}
+
+.demoStamp {
+  font-family: var(--font-typewriter);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-deep-red);
+  border: 1px solid rgba(120, 36, 29, 0.45);
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+
+.rule {
+  border: none;
+  border-top: 1px solid rgba(91, 68, 50, 0.38);
+  margin: 10px 0 22px;
+}
+
+.dossierField {
+  margin-bottom: 18px;
+}
+
+.fieldLabel {
+  font-family: var(--font-typewriter);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-muted);
+  margin-bottom: 4px;
+}
+
+.fieldValue {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.dossierStats {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(91, 68, 50, 0.35);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-typewriter);
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+}
+
+.caseTitle {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin-bottom: 14px;
+}
+
+.caseSummary {
+  font-family: var(--font-body);
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--color-ink);
+  margin-top: 8px;
+}
+
+.rightActions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.openCaseBtn {
+  padding: 13px 26px;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid #2e1a0d;
+  border-radius: 3px;
+  cursor: pointer;
+  background: #4a2d19;
+  color: #f5e6c8;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.openCaseBtn:hover {
+  background: #5e3a21;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1120px), (max-height: 760px) {
+  .desk {
+    transform: scale(0.68);
+  }
+  .desk:has(.journal.open) {
+    transform: scale(0.72);
+  }
+}
+
+@media (max-width: 860px) {
+  .desk {
+    transform: scale(0.52);
+  }
+  .desk:has(.journal.open) {
+    transform: scale(0.54);
+  }
+}
